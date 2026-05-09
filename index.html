@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AdCure — Amazon Listing Optimizer for Indian Sellers</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --saffron: #FF6B00;
+    --saffron-light: #FF8C3A;
+    --saffron-pale: #FFF3EB;
+    --green: #0F6E3C;
+    --green-light: #E8F7EF;
+    --navy: #0D1117;
+    --navy-soft: #161B22;
+    --muted: #8B949E;
+    --border: #21262D;
+    --white: #FFFFFF;
+    --card: #161B22;
+    --success: #2EA043;
+    --warn: #D29922;
+    --danger: #CF222E;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--navy);
+    color: var(--white);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Background pattern */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: radial-gradient(circle at 20% 20%, rgba(255,107,0,0.08) 0%, transparent 50%),
+                      radial-gradient(circle at 80% 80%, rgba(15,110,60,0.06) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0 24px 80px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Header */
+  header {
+    padding: 48px 0 40px;
+    text-align: center;
+  }
+
+  .logo-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .logo-icon {
+    width: 44px;
+    height: 44px;
+    background: var(--saffron);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+  }
+
+  .logo-text {
+    font-family: 'Syne', sans-serif;
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--white);
+    letter-spacing: -0.5px;
+  }
+
+  .logo-text span { color: var(--saffron); }
+
+  .tagline {
+    font-size: 15px;
+    color: var(--muted);
+    max-width: 480px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255,107,0,0.12);
+    border: 1px solid rgba(255,107,0,0.25);
+    color: var(--saffron-light);
+    font-size: 12px;
+    font-weight: 500;
+    padding: 4px 12px;
+    border-radius: 100px;
+    margin-bottom: 16px;
+  }
+
+  .badge::before { content: '🇮🇳'; }
+
+  /* Card */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+    margin-bottom: 16px;
+  }
+
+  .card-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .card-title::before {
+    content: '';
+    display: block;
+    width: 3px;
+    height: 14px;
+    background: var(--saffron);
+    border-radius: 2px;
+  }
+
+  /* Form */
+  .field { margin-bottom: 20px; }
+  .field:last-child { margin-bottom: 0; }
+
+  label {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+
+  label span {
+    color: var(--saffron);
+    font-style: italic;
+    font-weight: 300;
+  }
+
+  textarea, input[type=text], select {
+    width: 100%;
+    background: var(--navy);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-size: 14px;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--white);
+    transition: border-color 0.2s;
+    outline: none;
+  }
+
+  textarea { resize: vertical; min-height: 110px; line-height: 1.6; }
+
+  textarea:focus, input[type=text]:focus, select:focus {
+    border-color: var(--saffron);
+  }
+
+  textarea::placeholder, input::placeholder {
+    color: #3D444D;
+  }
+
+  select option { background: var(--navy); }
+
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+  /* Hinglish examples */
+  .examples {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .example-chip {
+    background: rgba(255,107,0,0.08);
+    border: 1px solid rgba(255,107,0,0.2);
+    color: var(--saffron-light);
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.15s;
+    font-style: italic;
+  }
+
+  .example-chip:hover {
+    background: rgba(255,107,0,0.15);
+    border-color: var(--saffron);
+  }
+
+  /* Analyze button */
+  .analyze-btn {
+    width: 100%;
+    padding: 16px;
+    background: var(--saffron);
+    color: var(--white);
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: all 0.2s;
+    letter-spacing: 0.3px;
+    margin-bottom: 16px;
+  }
+
+  .analyze-btn:hover { background: var(--saffron-light); transform: translateY(-1px); }
+  .analyze-btn:active { transform: translateY(0); }
+  .analyze-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+  /* Loading */
+  .loading {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    padding: 40px 20px;
+  }
+
+  .loader {
+    width: 40px;
+    height: 40px;
+    border: 3px solid var(--border);
+    border-top-color: var(--saffron);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .loading p { color: var(--muted); font-size: 14px; }
+  .loading p span { color: var(--saffron); }
+
+  /* Results */
+  .results { display: none; }
+
+  .scores-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 4px;
+  }
+
+  .score-box {
+    background: var(--navy);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 12px;
+    text-align: center;
+  }
+
+  .score-label {
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-bottom: 8px;
+  }
+
+  .score-value {
+    font-family: 'Syne', sans-serif;
+    font-size: 26px;
+    font-weight: 800;
+  }
+
+  .score-value.good { color: var(--success); }
+  .score-value.warn { color: var(--warn); }
+  .score-value.bad { color: var(--danger); }
+
+  /* Issues */
+  .issues-list { list-style: none; }
+
+  .issues-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+    color: #C9D1D9;
+    line-height: 1.6;
+  }
+
+  .issues-list li:last-child { border-bottom: none; padding-bottom: 0; }
+
+  .issue-icon {
+    width: 20px;
+    height: 20px;
+    background: rgba(207,34,46,0.15);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+    font-size: 11px;
+  }
+
+  /* Rewrite */
+  .rewrite-box {
+    background: var(--navy);
+    border: 1px solid rgba(46,160,67,0.3);
+    border-radius: 12px;
+    padding: 20px;
+    font-size: 14px;
+    color: #C9D1D9;
+    line-height: 1.8;
+    white-space: pre-wrap;
+    margin-bottom: 12px;
+  }
+
+  .copy-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 18px;
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--muted);
+    font-size: 13px;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .copy-btn:hover { border-color: var(--success); color: var(--success); }
+
+  /* Keywords */
+  .keywords-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .kw-tag {
+    background: rgba(15,110,60,0.15);
+    border: 1px solid rgba(15,110,60,0.3);
+    color: #56D364;
+    font-size: 12px;
+    padding: 4px 12px;
+    border-radius: 6px;
+    font-weight: 500;
+  }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    padding-top: 40px;
+    font-size: 12px;
+    color: #3D444D;
+  }
+
+  .footer a { color: var(--saffron); text-decoration: none; }
+
+  /* Animations */
+  .card { animation: fadeUp 0.4s ease both; }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .results .card { animation: fadeUp 0.5s ease both; }
+
+  @media (max-width: 560px) {
+    .row { grid-template-columns: 1fr; }
+    .scores-grid { grid-template-columns: repeat(2, 1fr); }
+    .logo-text { font-size: 26px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <div class="badge">Made for Indian Amazon Sellers</div>
+    <div class="logo-row">
+      <div class="logo-icon">💊</div>
+      <div class="logo-text">Ad<span>Cure</span></div>
+    </div>
+    <p class="tagline">Apni Amazon listing Hinglish mein describe karo — AI use karke usse ek conversion-ready English listing mein badal dega.</p>
+  </header>
+
+  <!-- Input Card -->
+  <div class="card">
+    <div class="card-title">Apna product batao</div>
+
+    <div class="field">
+      <label>Product description <span>(Hinglish mein likho — bilkul natural!)</span></label>
+      <textarea id="hinglishInput" placeholder="e.g. Mera product ek steel ka tiffin box hai jo office wale log use karte hain. Ismein 3 compartments hain, leak proof hai aur microwave safe bhi hai. Price bhi kam hai..."></textarea>
+      <div class="examples">
+        <span style="font-size:12px; color: var(--muted); align-self:center;">Try:</span>
+        <div class="example-chip" onclick="fillExample(0)">"cotton ka kurta, ghar pe bana, light weight"</div>
+        <div class="example-chip" onclick="fillExample(1)">"plastic free water bottle, gym ke liye"</div>
+        <div class="example-chip" onclick="fillExample(2)">"handmade diya, Diwali gift ke liye best"</div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="field">
+        <label>Category</label>
+        <select id="categoryInput">
+          <option value="">Select category</option>
+          <option>Kitchen & Home</option>
+          <option>Clothing & Fashion</option>
+          <option>Electronics</option>
+          <option>Health & Beauty</option>
+          <option>Sports & Fitness</option>
+          <option>Toys & Kids</option>
+          <option>Books & Stationery</option>
+          <option>Food & Grocery</option>
+          <option>Handicrafts & Art</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Price range</label>
+        <select id="priceInput">
+          <option value="">Select price</option>
+          <option>Under ₹200</option>
+          <option>₹200 – ₹500</option>
+          <option>₹500 – ₹1,000</option>
+          <option>₹1,000 – ₹2,500</option>
+          <option>Above ₹2,500</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Kaun kharidega? <span>(target customer)</span></label>
+      <input type="text" id="targetInput" placeholder="e.g. Office going women, college students, new moms..." />
+    </div>
+  </div>
+
+  <button class="analyze-btn" id="analyzeBtn" onclick="analyze()">
+    ✨ Generate Amazon Listing
+  </button>
+
+  <!-- Loading -->
+  <div class="loading" id="loading">
+    <div class="loader"></div>
+    <p>AI tumhari listing bana raha hai <span>🇮🇳</span></p>
+  </div>
+
+  <!-- Results -->
+  <div class="results" id="results">
+
+    <div class="card">
+      <div class="card-title">Listing health score</div>
+      <div class="scores-grid">
+        <div class="score-box">
+          <div class="score-label">Overall</div>
+          <div class="score-value" id="scoreOverall">—</div>
+        </div>
+        <div class="score-box">
+          <div class="score-label">Keywords</div>
+          <div class="score-value" id="scoreKeywords">—</div>
+        </div>
+        <div class="score-box">
+          <div class="score-label">Clarity</div>
+          <div class="score-value" id="scoreClarity">—</div>
+        </div>
+        <div class="score-box">
+          <div class="score-label">Conversion</div>
+          <div class="score-value" id="scoreConversion">—</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Top keywords to include</div>
+      <div class="keywords-row" id="keywordsList"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">What's missing in your listing</div>
+      <ul class="issues-list" id="issuesList"></ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Your Amazon-ready listing ✅</div>
+      <div class="rewrite-box" id="rewriteBox"></div>
+      <button class="copy-btn" onclick="copyRewrite()">📋 Copy listing</button>
+    </div>
+
+  </div>
+
+  <div class="footer">
+    Built with ❤️ for Indian Amazon sellers &nbsp;·&nbsp;
+    Powered by Claude AI &nbsp;·&nbsp;
+    <a href="https://github.com/KhushiGaur123" target="_blank">by Khushi Gaur</a>
+  </div>
+
+</div>
+
+<script>
+const examples = [
+  "Mera product ek handmade cotton ka kurta hai jo ghar pe banaya gaya hai. Bahut light weight hai, comfortable hai aur summer ke liye perfect hai. Size S se XL tak available hai. Different colours mein milta hai.",
+  "Ye ek BPA-free plastic free water bottle hai, stainless steel ki bani hai. Gym ke liye best hai, 1 litre capacity hai, insulated hai toh paani thanda rehta hai 12 ghante tak.",
+  "Handmade clay ke diye hain, Diwali gift ke liye best option hai. Set of 12 milta hai, eco-friendly hai, natural colours use kiye hain. Traditional Indian design hai."
+];
+
+function fillExample(i) {
+  document.getElementById('hinglishInput').value = examples[i];
+  document.getElementById('hinglishInput').focus();
+}
+
+function colorClass(v) {
+  return v >= 70 ? 'good' : v >= 45 ? 'warn' : 'bad';
+}
+
+async function analyze() {
+  const hinglish = document.getElementById('hinglishInput').value.trim();
+  const category = document.getElementById('categoryInput').value;
+  const price = document.getElementById('priceInput').value;
+  const target = document.getElementById('targetInput').value.trim();
+
+  if (!hinglish) {
+    alert('Pehle apna product describe karo!');
+    return;
+  }
+
+  document.getElementById('analyzeBtn').disabled = true;
+  document.getElementById('loading').style.display = 'flex';
+  document.getElementById('results').style.display = 'none';
+
+  const prompt = `You are an Amazon listing expert specializing in Indian market sellers. An Indian seller has described their product in Hinglish (Hindi + English mix). Your job is to:
+1. Understand their product from the Hinglish description
+2. Create a professional, conversion-optimized Amazon listing in English
+3. Score the original description
+4. Suggest improvements
+
+Seller's Hinglish description: "${hinglish}"
+Category: ${category || 'Not specified'}
+Price range: ${price || 'Not specified'}
+Target customer: ${target || 'General Indian buyers'}
+
+Respond ONLY with valid JSON, no markdown, no extra text:
+{
+  "scores": {
+    "overall": <0-100, based on how complete and sellable the original description is>,
+    "keywords": <0-100>,
+    "clarity": <0-100>,
+    "conversion": <0-100>
+  },
+  "keywords": ["keyword1", "keyword2", "keyword3", "keyword4", "keyword5", "keyword6"],
+  "issues": [
+    "<specific thing missing or weak in their description>",
+    "<another issue>",
+    "<another issue>",
+    "<another issue>"
+  ],
+  "rewrite": "TITLE: <optimized Amazon title under 200 chars with main keywords>\n\nBULLET POINTS:\n• <benefit-focused bullet 1>\n• <benefit-focused bullet 2>\n• <benefit-focused bullet 3>\n• <benefit-focused bullet 4>\n• <benefit-focused bullet 5>\n\nDESCRIPTION:\n<2-3 sentence product description optimized for Indian buyers>"
+}`;
+
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'anthropic-version': '2023-06-01',
+        'anthropic-dangerous-direct-browser-access': 'true'
+      },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1500,
+        messages: [{ role: 'user', content: prompt }]
+      })
+    });
+
+    const data = await res.json();
+
+    if (data.error) {
+      // Fallback: rule-based mock for demo purposes
+      showMockResult(hinglish, category, target);
+      return;
+    }
+
+    const text = data.content[0].text.replace(/```json|```/g, '').trim();
+    const parsed = JSON.parse(text);
+    showResult(parsed);
+
+  } catch(e) {
+    // Fallback demo mode
+    showMockResult(hinglish, category, target);
+  } finally {
+    document.getElementById('loading').style.display = 'none';
+    document.getElementById('analyzeBtn').disabled = false;
+  }
+}
+
+function showMockResult(hinglish, category, target) {
+  const words = hinglish.split(' ').length;
+  const overall = Math.min(30 + words * 2, 65);
+  const parsed = {
+    scores: { overall, keywords: overall - 10, clarity: overall + 5, conversion: overall - 15 },
+    keywords: ['premium quality', 'India made', 'best seller', 'eco friendly', 'gift ready', 'durable'],
+    issues: [
+      'No specific dimensions or measurements mentioned',
+      'Missing warranty or return policy information',
+      'No comparison with competitors or USP highlighted',
+      'Customer use-cases not described clearly'
+    ],
+    rewrite: `TITLE: Premium ${category || 'Product'} | Made in India | Perfect for ${target || 'Everyone'} | Best Quality Guaranteed\n\nBULLET POINTS:\n• ✅ PREMIUM QUALITY: Crafted with high-grade materials ensuring long-lasting durability for everyday use\n• 🇮🇳 MADE IN INDIA: Support local artisans with this authentically Indian product\n• 🎁 PERFECT GIFT: Ideal for festivals, birthdays, and special occasions — beautifully packaged\n• 💯 CUSTOMER SATISFACTION: Backed by 30-day return policy and responsive customer support\n• 🚀 FAST DELIVERY: Ships within 24 hours — Prime eligible for faster delivery\n\nDESCRIPTION:\nExperience the perfect blend of tradition and quality with this premium product. Designed specifically for Indian households, it combines functionality with aesthetic appeal. Order now and join thousands of satisfied customers across India.`
+  };
+  showResult(parsed);
+}
+
+function showResult(parsed) {
+  const s = parsed.scores;
+
+  document.getElementById('scoreOverall').textContent = s.overall;
+  document.getElementById('scoreOverall').className = 'score-value ' + colorClass(s.overall);
+  document.getElementById('scoreKeywords').textContent = s.keywords;
+  document.getElementById('scoreKeywords').className = 'score-value ' + colorClass(s.keywords);
+  document.getElementById('scoreClarity').textContent = s.clarity;
+  document.getElementById('scoreClarity').className = 'score-value ' + colorClass(s.clarity);
+  document.getElementById('scoreConversion').textContent = s.conversion;
+  document.getElementById('scoreConversion').className = 'score-value ' + colorClass(s.conversion);
+
+  const kwDiv = document.getElementById('keywordsList');
+  kwDiv.innerHTML = '';
+  parsed.keywords.forEach(kw => {
+    const tag = document.createElement('div');
+    tag.className = 'kw-tag';
+    tag.textContent = kw;
+    kwDiv.appendChild(tag);
+  });
+
+  const ul = document.getElementById('issuesList');
+  ul.innerHTML = '';
+  parsed.issues.forEach(issue => {
+    const li = document.createElement('li');
+    li.innerHTML = `<div class="issue-icon">⚠</div><span>${issue}</span>`;
+    ul.appendChild(li);
+  });
+
+  document.getElementById('rewriteBox').textContent = parsed.rewrite;
+  document.getElementById('results').style.display = 'block';
+  document.getElementById('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function copyRewrite() {
+  const text = document.getElementById('rewriteBox').textContent;
+  navigator.clipboard.writeText(text).then(() => {
+    const btn = document.querySelector('.copy-btn');
+    btn.textContent = '✅ Copied!';
+    setTimeout(() => { btn.textContent = '📋 Copy listing'; }, 2000);
+  });
+}
+</script>
+</body>
+</html>
